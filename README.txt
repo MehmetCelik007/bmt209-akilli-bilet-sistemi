@@ -8,7 +8,7 @@ Akilli Sehirlerarasi Seyahat ve Acik Bilet Yonetimi Sistemi
 - Ogrenci 2: Zikreddin Tekin (25181616050) - Servis, I/O, Util, Konsol Arayuzu
 
 2. SUNUM VE CANLI DEMO VIDEOSU
-- Video Baglantisi: [YOUTUBE_LISTE_DISI_LINKI_BURAYA_EKLENECEK]
+- Video Baglantisi: https://youtu.be/o3Fa_MHdeWY
 
 3. GELISTIRME ORTAMI VE GEREKSINIMLER
 - Programlama Dili : Java
