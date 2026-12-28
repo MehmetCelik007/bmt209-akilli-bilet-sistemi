@@ -49,12 +49,7 @@ public class BiletServisi {
         int indeks = koltukNo - 1;
         int satir = indeks / sutunSayisi;
         int sutun = indeks % sutunSayisi;
-        KoltukDurumu durum = harita[satir][sutun];
-        if (durum == null) {
-            return false;
-        }
-        String durumMetni = durum.toString().toUpperCase(Locale.ROOT);
-        return durumMetni.contains("BOS") || durumMetni.contains("BOŞ");
+        return harita[satir][sutun] == KoltukDurumu.BOS;
     }
 
     public List<Sefer> seferAra(String kalkis, String varis) {
@@ -319,12 +314,13 @@ public class BiletServisi {
     public String seferOzellikMetni(Sefer sefer) {
         if (sefer instanceof YHTSeferi) {
             YHTSeferi yht = (YHTSeferi) sefer;
-            // Merge sonrasi getVagonSayisi() ve isYemekServisiVar() eklendiginde buraya yazilabilir.
-            return yht.seferTipiAdi() + " (Yuksek Hizli Tren)";
+            return yht.seferTipiAdi() + " (Vagon: " + yht.getVagonSayisi()
+                    + ", Yemek: " + (yht.isYemekServisiVar() ? "Var" : "Yok")
+                    + ", " + yht.getMaksHizKm() + " km/sa)";
         } else if (sefer instanceof OtobusSeferi) {
             OtobusSeferi otobus = (OtobusSeferi) sefer;
-            // Merge sonrasi getFirmaAdi() ve getKoridorTipi() eklendiginde buraya yazilabilir.
-            return otobus.seferTipiAdi() + " (Sehirlerarasi Otobus)";
+            return otobus.seferTipiAdi() + " (" + otobus.getFirmaAdi()
+                    + ", " + (otobus.getKoridorTipi() == 'T' ? "2+1" : "2+2") + ")";
         }
         return sefer != null ? sefer.seferTipiAdi() : "";
     }

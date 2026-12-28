@@ -106,15 +106,17 @@ public class DosyaIslemleri {
                         : LocalDateTime.now().format(ZAMAN_FORMATI);
                 String satir;
                 if (sefer instanceof YHTSeferi) {
-                    // Merge sonrasi YHTSeferi getter'lari eklendiginde vagonSayisi ve yemekServisiVar oradan alinabilir.
-                    satir = "YHT;" + sefer.getSeferKodu() + ";" + sefer.getKalkis() + ";" + sefer.getVaris()
-                            + ";" + zamanStr + ";" + sefer.getSureDakika() + ";" + sefer.getTabanFiyat()
-                            + ";" + satirSayisi + ";" + sutunSayisi + ";8;true";
+                    YHTSeferi yht = (YHTSeferi) sefer;
+                    satir = "YHT;" + yht.getSeferKodu() + ";" + yht.getKalkis() + ";" + yht.getVaris()
+                            + ";" + zamanStr + ";" + yht.getSureDakika() + ";" + yht.getTabanFiyat()
+                            + ";" + satirSayisi + ";" + sutunSayisi
+                            + ";" + yht.getVagonSayisi() + ";" + yht.isYemekServisiVar();
                 } else if (sefer instanceof OtobusSeferi) {
-                    // Merge sonrasi OtobusSeferi getter'lari eklendiginde firmaAdi ve koridorTipi oradan alinabilir.
-                    satir = "OTOBUS;" + sefer.getSeferKodu() + ";" + sefer.getKalkis() + ";" + sefer.getVaris()
-                            + ";" + zamanStr + ";" + sefer.getSureDakika() + ";" + sefer.getTabanFiyat()
-                            + ";" + satirSayisi + ";" + sutunSayisi + ";StandartTurizm;T";
+                    OtobusSeferi otobus = (OtobusSeferi) sefer;
+                    satir = "OTOBUS;" + otobus.getSeferKodu() + ";" + otobus.getKalkis() + ";" + otobus.getVaris()
+                            + ";" + zamanStr + ";" + otobus.getSureDakika() + ";" + otobus.getTabanFiyat()
+                            + ";" + satirSayisi + ";" + sutunSayisi
+                            + ";" + otobus.getFirmaAdi() + ";" + otobus.getKoridorTipi();
                 } else {
                     continue;
                 }
@@ -273,16 +275,10 @@ public class DosyaIslemleri {
                 String satir;
 
                 if (bilet instanceof IndirimliBilet) {
-                    float indirimOrani = 0.20f;
-                    if (bilet.getSefer() != null && bilet.getSefer().ucretHesapla() > 0) {
-                        double oran = 1.0 - (bilet.ucretHesapla() / bilet.getSefer().ucretHesapla());
-                        if (oran > 0.0 && oran < 1.0) {
-                            indirimOrani = (float) oran;
-                        }
-                    }
-                    satir = "INDIRIMLI;" + bilet.getBiletId() + ";" + yolcuId + ";" + seferKodu + ";"
-                            + bilet.getKoltukNo() + ";" + bilet.getKoltukSutun() + ";"
-                            + bilet.isAktifMi() + ";" + indirimOrani + ";-";
+                    IndirimliBilet indirimli = (IndirimliBilet) bilet;
+                    satir = "INDIRIMLI;" + indirimli.getBiletId() + ";" + yolcuId + ";" + seferKodu + ";"
+                            + indirimli.getKoltukNo() + ";" + indirimli.getKoltukSutun() + ";"
+                            + indirimli.isAktifMi() + ";" + indirimli.getIndirimOrani() + ";-";
                 } else if (bilet instanceof StandartBilet) {
                     satir = "STANDART;" + bilet.getBiletId() + ";" + yolcuId + ";" + seferKodu + ";"
                             + bilet.getKoltukNo() + ";" + bilet.getKoltukSutun() + ";"

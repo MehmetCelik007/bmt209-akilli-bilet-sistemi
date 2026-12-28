@@ -498,11 +498,17 @@ public class Main {
         if (secim == 1) {
             return mevcutYolcuAl(yonetici);
         }
-        String adSoyad = GirdiYardimcisi.metinAl("Ad Soyad: ");
-        String telefon = GirdiYardimcisi.metinAl("Telefon: ");
-        Yolcu yeni = yonetici.yolcuEkle(adSoyad, telefon);
-        RenkliKonsol.bilgiYaz("Yeni yolcu olusturuldu -> ID: " + yeni.getYolcuId());
-        return yeni;
+        while (true) {
+            String adSoyad = GirdiYardimcisi.metinAl("Ad Soyad: ");
+            String telefon = GirdiYardimcisi.metinAl("Telefon (10-13 karakter, orn. 05551234567): ");
+            try {
+                Yolcu yeni = yonetici.yolcuEkle(adSoyad, telefon);
+                RenkliKonsol.bilgiYaz("Yeni yolcu olusturuldu -> ID: " + yeni.getYolcuId());
+                return yeni;
+            } catch (GecersizVeriException e) {
+                RenkliKonsol.hataYaz("Yolcu olusturulamadi: " + e.getMessage() + " Lutfen tekrar deneyin.");
+            }
+        }
     }
 
     private static Yolcu mevcutYolcuAl(SistemYoneticisi yonetici) {
