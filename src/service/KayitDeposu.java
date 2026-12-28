@@ -1,16 +1,59 @@
 package service;
 
-import model.Bilet;
-import model.Sefer;
 import java.util.ArrayList;
 import java.util.List;
 
-public class KayitDeposu<T extends Sefer> {
-    public void ekle(T oge) { }
-    public boolean sil(T oge) { return false; }
-    public List<T> tumunuGetir() { return new ArrayList<>(); }
-    public <E> void listeYazdir(List<E> liste) { }
-    public <E extends Bilet> double toplamTutar(List<E> biletler) { return 0.0; }
-    public double sayisalToplam(List<? extends Number> sayilar) { return 0.0; }
-    public void genelGoster(List<?> liste) { }
+// Farkli model turlerini tek yapi altinda tutan generic depo sinifi
+public class KayitDeposu<T> {
+    private final List<T> kayitlar;
+
+    public KayitDeposu() {
+        this.kayitlar = new ArrayList<>();
+    }
+
+    public boolean ekle(T oge) {
+        if (oge == null || kayitlar.contains(oge)) {
+            return false;
+        }
+        return kayitlar.add(oge);
+    }
+
+    public boolean sil(T oge) {
+        if (oge == null) {
+            return false;
+        }
+        return kayitlar.remove(oge);
+    }
+
+    public boolean icerirMi(T oge) {
+        return oge != null && kayitlar.contains(oge);
+    }
+
+    public T getir(int indeks) {
+        if (indeks < 0 || indeks >= kayitlar.size()) {
+            return null;
+        }
+        return kayitlar.get(indeks);
+    }
+
+    public List<T> tumunuGetir() {
+        return new ArrayList<>(kayitlar);
+    }
+
+    public int boyut() {
+        return kayitlar.size();
+    }
+
+    public boolean bosMu() {
+        return kayitlar.isEmpty();
+    }
+
+    public void temizle() {
+        kayitlar.clear();
+    }
+
+    @Override
+    public String toString() {
+        return "KayitDeposu [kayitSayisi=" + kayitlar.size() + "]";
+    }
 }
